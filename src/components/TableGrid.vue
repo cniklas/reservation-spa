@@ -296,7 +296,7 @@ const onEditTable = ({ id, locked_at }: Table, triggerEl: HTMLElement) => {
 }
 
 ::highlight(search-result) {
-	background-color: var(--lime);
+	background-color: var(--golden);
 	color: var(--dark);
 	padding: 0.625rem;
 }
