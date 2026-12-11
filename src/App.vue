@@ -46,11 +46,10 @@ watch(
 	<nav class="font-500 <sm:justify-center container flex items-center gap-x-4 py-5">
 		<RouterLink to="/">Plan</RouterLink>
 		<RouterLink to="/liste">Liste</RouterLink>
-		<RouterLink v-if="!state.isAuthenticated" to="/login">Login</RouterLink>
+		<!-- <RouterLink v-if="!state.isAuthenticated" to="/login">Login</RouterLink>
 		<template v-else>
 			<RouterLink v-if="state.isAdmin" to="/add">Neuer Tisch</RouterLink>
-			<!-- <button type="button" class="secondary-button" @click="logout">Logout</button> -->
-		</template>
+		</template> -->
 	</nav>
 
 	<RouterView />
