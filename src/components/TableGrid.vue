@@ -99,7 +99,7 @@ const onEditTable = ({ id, locked_at }: Table, triggerEl: HTMLElement) => {
 				<button
 					type="button"
 					class="grid-table"
-					:class="{ 'is-available': table.seats - countTakenSeats(table) }"
+					:class="{ 'is-available': table.seats - countTakenSeats(table), 'is-locked': table.locked_at }"
 					aria-haspopup="dialog"
 					:aria-expanded="selectedId === table.id"
 					:aria-disabled="!!table.locked_at"
@@ -113,7 +113,7 @@ const onEditTable = ({ id, locked_at }: Table, triggerEl: HTMLElement) => {
 							{{ table.index }}
 						</span>
 						<Transition name="fade" mode="out-in">
-							<span v-if="table.locked_at" class="spinner-wrapper">
+							<span v-if="table.locked_at" class="spinner-wrapper motion-reduce:hidden">
 								<SkateboardSpinner class="spinner" />
 							</span>
 						</Transition>
@@ -172,7 +172,23 @@ const onEditTable = ({ id, locked_at }: Table, triggerEl: HTMLElement) => {
 		box-shadow: 0 7px 0 -1px var(--lime);
 	}
 
+	@media (prefers-reduced-motion: reduce) {
+		&.is-locked {
+			border-style: dashed;
+		}
+	}
+
 	@media (hover: hover) and (pointer: fine) {
+		&[aria-disabled='false'] {
+			transition: box-shadow 250ms;
+
+			&.is-available:hover {
+				box-shadow: 0 7px 0 -1px oklch(82.38% 0.2193 130.94); /* corresponds to `filter: brightness(110%)` */
+			}
+		}
+	}
+
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
 		&[aria-disabled='false'] {
 			will-change: box-shadow, translate;
 			transition:
@@ -186,10 +202,6 @@ const onEditTable = ({ id, locked_at }: Table, triggerEl: HTMLElement) => {
 				transition:
 					box-shadow 250ms,
 					translate 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);
-
-				&.is-available {
-					box-shadow: 0 7px 0 -1px oklch(82.38% 0.2193 130.94); /* corresponds to `filter: brightness(110%)` */
-				}
 			}
 
 			&:active {

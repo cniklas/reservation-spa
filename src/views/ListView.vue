@@ -55,7 +55,7 @@ const { countUp } = useCountUp(count)
 			</h1>
 
 			<!-- prettier-ignore -->
-			<div v-if="count >= COUNT_UP_THRESHOLD" class="count-up" :style="{ '--count-up': countUp }">Personen</div>
+			<div v-if="count >= COUNT_UP_THRESHOLD" class="count-up tabular-nums" :style="{ '--count-up': countUp }">Personen</div>
 			<div v-else>{{ count > 0 ? formatCount(count, ['Person', 'Personen']) : 'Niemand eingetragen' }}</div>
 		</div>
 

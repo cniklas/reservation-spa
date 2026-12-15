@@ -65,23 +65,21 @@ defineExpose({ open, close })
 	background-color: var(--white);
 	padding: 1.25rem 0.75rem 3rem;
 	translate: 100%;
-	transition: translate 360ms cubic-bezier(0.4, 0, 0.2, 1);
+	opacity: 0;
+	transition: opacity 180ms cubic-bezier(0.4, 0, 0.2, 1);
 
 	@media (min-width: 40em) {
 		padding-inline: 1.25rem;
 	}
 
 	&.slide-in {
+		opacity: unset;
 		translate: unset;
 	}
 
-	@media (prefers-reduced-motion) {
-		opacity: 0;
-		transition: opacity 180ms cubic-bezier(0.4, 0, 0.2, 1);
-
-		&.slide-in {
-			opacity: unset;
-		}
+	@media (prefers-reduced-motion: no-preference) {
+		opacity: unset;
+		transition: translate 360ms cubic-bezier(0.4, 0, 0.2, 1);
 	}
 }
 </style>

@@ -213,7 +213,7 @@ onUnmounted(() => {
 			<div v-if="state.tables.length" class="sr-only">Es sind {{ state.tables.length }} Tische aufgestellt.</div>
 
 			<!-- prettier-ignore -->
-			<div v-if="count >= COUNT_UP_THRESHOLD" class="count-up" :style="{ '--count-up': countUp }">Personen eingetragen</div>
+			<div v-if="count >= COUNT_UP_THRESHOLD" class="count-up tabular-nums" :style="{ '--count-up': countUp }">Personen eingetragen</div>
 			<div v-else>
 				{{
 					state.tables.length
