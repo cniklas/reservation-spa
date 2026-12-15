@@ -273,7 +273,7 @@ const onEditTable = ({ id, locked_at }: Table, triggerEl: HTMLElement) => {
 	transform: translate(-50%, -15px);
 }
 
-.pl__ring {
+.svg-board-ring {
 	display: none;
 }
 

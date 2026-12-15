@@ -7,6 +7,7 @@
 	--validation-error: oklch(57.71% 0.215 27.33); /* theme('colors.red.600') */
 	--yellow: oklch(83.09% 0.1708 81.53);
 	--golden: oklch(88.68% 0.182 95.33);
+	--pink: oklch(82.89% 0.1131 350.05);
 }
 
 html {

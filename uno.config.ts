@@ -21,6 +21,19 @@ export default defineConfig({
 		['tabular-nums', { 'font-variant-numeric': 'tabular-nums' }],
 	],
 
+	variants: [
+		{
+			name: 'motion-reduce',
+			match(matcher) {
+				if (!matcher.startsWith('motion-reduce:')) return matcher
+				return {
+					matcher: matcher.slice('motion-reduce:'.length),
+					parent: '@media (prefers-reduced-motion: reduce)',
+				}
+			},
+		},
+	],
+
 	shortcuts: {
 		container: 'w-256 mx-auto max-w-full px-3 sm:px-4',
 	},

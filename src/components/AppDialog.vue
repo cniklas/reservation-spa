@@ -31,11 +31,9 @@ defineExpose({ open })
 		content: '';
 		border-top-left-radius: calc(0.5rem - 1.5px);
 		border-top-right-radius: calc(0.5rem - 1.5px);
-		/* border-bottom: 1px solid var(--black); */
 		height: 3rem;
 		width: 100%;
-		/* background-color: oklch(92.78% 0.006 264.53); */
-		background-color: oklch(82.89% 0.1131 350.05);
+		background-color: var(--pink);
 		position: absolute;
 		top: 0;
 		left: 0;

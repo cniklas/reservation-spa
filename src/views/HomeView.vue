@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, useTemplateRef, computed, watch, onBeforeUnmount, onUnmounted, defineAsyncComponent, nextTick } from 'vue'
 import AppDialog from '@/components/AppDialog.vue'
+import RollingStone from '@/components/RollingStone.vue'
 import type { SeatKey } from '@/types/Table.type'
 import { useStore } from '@/use/store'
 import { formatCount, createUuid } from '@/use/helper'
@@ -31,8 +32,10 @@ fetchTime()
 const sidebarEl = useTemplateRef<InstanceType<typeof AppSidebar>>('sidebarEl')
 const dialogEl = useTemplateRef<InstanceType<typeof AppDialog>>('dialogEl')
 const dialogMessage = ref('')
-const _showDialog = (message: string) => {
+const dialogAnimation = ref(false)
+const _showDialog = (message: string, options?: { animation?: boolean }) => {
 	dialogMessage.value = message
+	dialogAnimation.value = options?.animation ?? false
 	dialogEl.value!.open()
 }
 
@@ -82,7 +85,7 @@ const _onConflict = (message: string) => {
 let triggerEl: HTMLElement | null = null
 const onEditTable = async (id: string, _triggerEl: HTMLElement) => {
 	if (!isReleased.value && !state.isAdmin) {
-		_showDialog(`Noch ein bisschen Geduld.\nEintragen ist ab ${RELEASE_DATE_FORMATTED} möglich.`)
+		_showDialog(`Noch ein bisschen Geduld.\nEintragen ist ab ${RELEASE_DATE_FORMATTED} möglich.`, { animation: true })
 		return
 	}
 
@@ -250,6 +253,7 @@ onUnmounted(() => {
 
 	<AppDialog ref="dialogEl">
 		{{ dialogMessage }}
+		<RollingStone v-if="dialogAnimation" class="mx-auto motion-reduce:hidden" />
 	</AppDialog>
 </template>
 
