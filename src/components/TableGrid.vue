@@ -119,8 +119,11 @@ const onEditTable = ({ id, locked_at }: Table, triggerEl: HTMLElement) => {
 						</Transition>
 					</span>
 
-					<span>
-						<span class="grid-table-label">{{ table.name }}</span>
+					<span class="min-w-0">
+						<span class="block pr-2">
+							<span class="grid-table-label">{{ table.name }}</span>
+						</span>
+
 						<TransitionGroup name="exchange">
 							<span v-if="table.locked_at" class="block text-sm/6">wird bearbeitet</span>
 							<span v-else-if="table.active" class="block">
@@ -232,11 +235,12 @@ const onEditTable = ({ id, locked_at }: Table, triggerEl: HTMLElement) => {
 }
 
 .grid-table-label {
-	@apply text-sm;
+	@apply truncate text-sm;
 	letter-spacing: 0.025em;
-	display: grid;
-	align-items: center;
+	display: block;
+	align-content: center;
 	width: fit-content;
+	max-width: 100%;
 	min-height: 1.5rem;
 	padding-inline: 0.625rem;
 	border-radius: 0.75rem;
