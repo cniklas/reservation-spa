@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useTemplateRef } from 'vue'
+import icons from '@/assets/icons.svg?url&no-inline'
 
 const dialogEl = useTemplateRef('dialogEl')
 const open = () => {
@@ -13,7 +14,7 @@ defineExpose({ open })
 <template>
 	<dialog ref="dialogEl" class="dialog" role="alertdialog" aria-labelledby="js-dialog-content" tabindex="-1">
 		<button type="button" class="close-button" aria-label="Dialog schließen" @click="dialogEl!.close()">
-			<svg class="close-icon" width="14" height="14" aria-hidden="true"><use href="/app.svg#plus" /></svg>
+			<svg class="close-icon" width="14" height="14" aria-hidden="true"><use :href="`${icons}#plus`" /></svg>
 		</button>
 		<div class="first-line:font-600 whitespace-pre-line" id="js-dialog-content"><slot /></div>
 	</dialog>

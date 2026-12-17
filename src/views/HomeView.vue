@@ -7,6 +7,7 @@ import { useStore } from '@/use/store'
 import { formatCount, createUuid } from '@/use/helper'
 import { ONE_MINUTE, EDIT_TIMEOUT, RELEASE_DATE_FORMATTED, useTimeout } from '@/use/timeout'
 import { COUNT_UP_THRESHOLD, useCountUp } from '@/use/countUp'
+import icons from '@/assets/icons.svg?url&no-inline'
 
 const AppSidebar = defineAsyncComponent(() => import('@/components/AppSidebar.vue'))
 const TableForm = defineAsyncComponent(() => import('@/components/TableForm.vue'))
@@ -207,7 +208,7 @@ onUnmounted(() => {
 			<h1 class="headline relative mb-2 w-fit">
 				{{ title }}
 				<svg class="doodle absolute -top-4.5 -right-10.5" width="40" height="40" aria-hidden="true">
-					<use href="/app.svg#star-doodle" />
+					<use :href="`${icons}#star-doodle`" />
 				</svg>
 			</h1>
 			<div v-if="state.tables.length" class="sr-only">Es sind {{ state.tables.length }} Tische aufgestellt.</div>

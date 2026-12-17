@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, useTemplateRef, watch } from 'vue'
 import { refDebounced } from '@vueuse/core'
+import icons from '@/assets/icons.svg?url&no-inline'
 
 const emit = defineEmits<{
 	update: [input: string]
@@ -53,7 +54,7 @@ watch(searchDebounced, val => {
 					data-test-search-button
 					@click="resetSearch"
 				>
-					<svg class="close-icon" width="14" height="14" aria-hidden="true"><use href="/app.svg#plus" /></svg>
+					<svg class="close-icon" width="14" height="14" aria-hidden="true"><use :href="`${icons}#plus`" /></svg>
 				</button>
 			</div>
 		</search>

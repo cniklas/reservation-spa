@@ -13,5 +13,9 @@
 			<path d="M52.6361 48.6656L56.9506 51.5758" stroke="currentColor" stroke-width="1.90596" stroke-linecap="round" />
 			<path d="M31.549 30.8471C26.8741 29.4323 22.7143 27.3543 18.2738 25.3586" stroke="currentColor" stroke-width="1.90596" stroke-linecap="round" />
 		</symbol>
+		<symbol id="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+			<path d="m21 21-4.34-4.34"/>
+			<circle cx="11" cy="11" r="8"/>
+		</symbol>
 	</defs>
 </svg>

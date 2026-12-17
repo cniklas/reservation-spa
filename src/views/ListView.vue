@@ -6,6 +6,7 @@ import type { SortableReservation } from '@/types/Reservation.type'
 import { useStore } from '@/use/store'
 import { formatCount, sortByName } from '@/use/helper'
 import { COUNT_UP_THRESHOLD, useCountUp } from '@/use/countUp'
+import icons from '@/assets/icons.svg?url&no-inline'
 
 const title: string = import.meta.env.VITE_APP_NAME
 
@@ -50,7 +51,7 @@ const { countUp } = useCountUp(count)
 			<h1 class="headline relative mb-2 w-fit">
 				{{ title }}
 				<svg class="doodle absolute -top-4.5 -right-10.5" width="40" height="40" aria-hidden="true">
-					<use href="/app.svg#star-doodle" />
+					<use :href="`${icons}#star-doodle`" />
 				</svg>
 			</h1>
 
