@@ -30,22 +30,31 @@ watch(searchDebounced, val => {
 
 <template>
 	<div class="border-b-1.5 sticky top-0 z-10 border-b-black bg-[--white] py-3">
-		<search ref="searchEl" class="search container" tabindex="-1">
-			<label for="search">Suche</label>
-			<div class="relative max-w-56 grow">
+		<search ref="searchEl" class="search container outline-transparent" tabindex="-1">
+			<label class="sr-only" for="search">Suchen</label>
+			<div class="relative max-w-56">
 				<input
 					ref="inputEl"
 					v-model.trim="search"
 					type="search"
-					class="rounded-4.5 h-9 w-full pr-9 pl-3"
+					class="rounded-4.5 placeholder:c-[--slate] h-9 w-full pr-9 pl-8"
 					id="search"
 					autocorrect="off"
 					autocomplete="off"
 					enterkeyhint="search"
+					placeholder="Suchen"
 					data-test-search-input
 					@keyup.esc="resetSearch"
 					@keydown.enter="inputEl!.blur()"
 				/>
+				<svg
+					class="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2"
+					width="20"
+					height="20"
+					aria-hidden="true"
+				>
+					<use :href="`${icons}#search`" />
+				</svg>
 				<button
 					v-show="search.length"
 					type="button"
@@ -61,16 +70,12 @@ watch(searchDebounced, val => {
 	</div>
 </template>
 
-<style lang="postcss">
-.search {
-	@apply flex items-center gap-x-3 outline-transparent;
-
-	.close-button {
-		position: absolute;
-		right: 0.25rem;
-		top: 50%;
-		height: 1.75rem;
-		translate: 0 -50%;
-	}
+<style>
+.search .close-button {
+	position: absolute;
+	right: 0.25rem;
+	top: 50%;
+	height: 1.75rem;
+	translate: 0 -50%;
 }
 </style>
