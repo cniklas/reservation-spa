@@ -114,6 +114,32 @@ input:where([type='text'], [type='email'], [type='password'], [type='number'], [
 	@apply bg-[--yellow] px-5 focus-visible:outline-[--slate];
 }
 
+/* Button Test */
+/* .primary-button:has(.button-text) {
+	display: inline-grid;
+	padding: unset;
+	background-color: transparent;
+
+	&::before,
+	.button-text {
+		grid-area: 1 / 1;
+		border-radius: inherit;
+	}
+
+	&::before {
+		content: '';
+		background-color: var(--yellow);
+		translate: 0 6px;
+		z-index: -1;
+	}
+
+	.button-text {
+		padding-inline: 1rem;
+		border: 1.5px solid currentColor;
+		align-content: center;
+	}
+} */
+
 .secondary-button {
 	@apply border-1.5 border-current px-4;
 }
