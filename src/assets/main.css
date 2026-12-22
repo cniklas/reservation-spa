@@ -107,7 +107,7 @@ input:where([type='text'], [type='email'], [type='password'], [type='number'], [
 }
 
 :is(.primary-button, .secondary-button) {
-	@apply rounded-4.5 text-1rem inline-block h-9 tracking-wide text-[--slate];
+	@apply rounded-4.5 c-[--slate] inline-block h-9 tracking-wide;
 }
 
 .primary-button {

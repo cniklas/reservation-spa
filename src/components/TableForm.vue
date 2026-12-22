@@ -130,11 +130,11 @@ const cancel = () => {
 			</div>
 			<div class="mb-4">
 				<span class="mr-3">Sitzplätze</span>
-				<div class="inline-grid grid-cols-[min-content_1ch_min-content] items-center gap-x-2">
-					<span class="order-1" aria-live="polite">{{ form.seats }}</span>
+				<div class="seats-button-wrapper">
+					<span aria-live="polite">{{ form.seats }}</span>
 					<button
 						type="button"
-						class="secondary-button !p-unset w-9"
+						class="seats-button -order-1"
 						aria-label="Anzahl verringern"
 						:aria-disabled="form.seats === config.minSeats"
 						data-test-decrease-button
@@ -144,7 +144,7 @@ const cancel = () => {
 					</button>
 					<button
 						type="button"
-						class="secondary-button !p-unset order-2 w-9"
+						class="seats-button"
 						aria-label="Anzahl erhöhen"
 						:aria-disabled="form.seats === config.maxSeats"
 						data-test-increase-button
@@ -183,7 +183,7 @@ const cancel = () => {
 			<template v-if="validationErrors.has(`seat_${n}`)">
 				<template v-if="Array.isArray(validationErrors.get(`seat_${n}`))">
 					<div :id="`seat_${n}-error`" class="col-start-2 mt-1">
-						<div class="mb-0.5 text-[--validation-error]">Ist diese Person identisch mit:</div>
+						<div class="c-[--validation-error] mb-0.5">Ist diese Person identisch mit:</div>
 						<ul class="comma-separated">
 							<li v-for="(hit, i) in validationErrors.get(`seat_${n}`)" v-html="hit" :key="`${n}-${i}`"></li>
 						</ul>
@@ -201,7 +201,7 @@ const cancel = () => {
 					</div>
 				</template>
 
-				<div v-else :id="`seat_${n}-error`" class="col-start-2 mt-1 text-[--validation-error]">
+				<div v-else :id="`seat_${n}-error`" class="c-[--validation-error] col-start-2 mt-1">
 					{{ validationErrors.get(`seat_${n}`) }}
 				</div>
 			</template>
@@ -217,6 +217,15 @@ const cancel = () => {
 </template>
 
 <style lang="postcss">
+.seats-button-wrapper {
+	@apply rounded-4.5 inline-grid grid-cols-[min-content_1ch_min-content] items-center gap-x-2;
+	box-shadow: inset 0 0 0 1.5px var(--slate);
+}
+
+.seats-button {
+	@apply rounded-4.5 c-[--slate] size-9;
+}
+
 .input-wrapper {
 	@apply mb-4 grid grid-cols-[1ch_1fr] items-center gap-x-3;
 }

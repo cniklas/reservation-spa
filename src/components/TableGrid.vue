@@ -130,7 +130,7 @@ const onEditTable = ({ id, locked_at }: Table, triggerEl: HTMLElement) => {
 								<span class="sr-only">bearbeiten.</span>
 								{{ emptySeats(table) }}
 							</span>
-							<span v-else class="block text-[--validation-error]">nicht verfügbar</span>
+							<span v-else class="block c-[--validation-error]">nicht verfügbar</span>
 						</TransitionGroup>
 					</span>
 				</button>
