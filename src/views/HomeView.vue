@@ -225,12 +225,11 @@ onUnmounted(() => {
 
 			<img
 				v-if="state.tables.length && sitePlanImage"
-				class="mt-9 mb-10 w-full"
+				class="mx-auto mt-9 mb-10"
 				:src="sitePlanImage[0]"
 				:width="sitePlanImage[1]"
 				:height="sitePlanImage[2]"
 				alt="Aufstellung der Tische"
-				fetchpriority="low"
 			/>
 		</div>
 
